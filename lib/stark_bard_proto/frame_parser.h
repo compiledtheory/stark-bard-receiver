@@ -21,9 +21,6 @@ public:
   };
 
   void reset(SongBuffer* buffer);
-
-  // Feeds up to len bytes into the parser. Returns the number of bytes consumed
-  // (may be less than len if Complete, LiveMode, or Error is reached mid-chunk).
   size_t feed(const uint8_t* data, size_t len);
 
   State state() const { return state_; }
@@ -55,4 +52,4 @@ private:
   size_t payload_bytes_read_ = 0;
 };
 
-} // namespace stark_bard
+}

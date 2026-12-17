@@ -15,7 +15,7 @@ static stark_bard::SongBuffer song_buf;
 
 void setup() {
   driver.begin();
-  driver.allOff(); // Fail-safe immediately on boot
+  driver.allOff();
 
   Serial.begin(config::SERIAL_BAUD);
   wifi.begin();
@@ -26,7 +26,7 @@ void loop() {
   wifi.poll();
 
   if (tcp_receiver.poll(song_buf, player, driver)) {
-    driver.setLogging(false); // Player prints formatted lines with duration
+    driver.setLogging(false);
     player.start(song_buf, driver);
   }
 

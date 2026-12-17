@@ -19,4 +19,4 @@ constexpr uint32_t TCP_IDLE_TIMEOUT_MS = 2000;
 constexpr uint32_t LIVE_WATCHDOG_MS = 1500;
 constexpr size_t TCP_CHUNK_SIZE = 512;
 
-} // namespace config
+}

@@ -75,4 +75,4 @@ inline const char* parse_error_str(ParseError err) {
   return "Unknown";
 }
 
-} // namespace stark_bard
+}

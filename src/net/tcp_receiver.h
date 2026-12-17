@@ -13,12 +13,6 @@ public:
   explicit TcpReceiver(uint16_t port);
 
   void begin();
-
-  // Non-blocking poll.
-  // - In Live Debug Mode: streams 1-byte masks to driver and enforces the
-  //   1500 ms fail-safe watchdog.
-  // - In normal mode: accepts a client and receives a song frame into song_buf.
-  // Returns true only when a complete, valid song frame was received.
   bool poll(stark_bard::SongBuffer& song_buf, Player& player,
             InstrumentDriver& driver);
 

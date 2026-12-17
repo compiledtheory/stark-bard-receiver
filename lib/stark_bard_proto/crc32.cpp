@@ -4,7 +4,7 @@ namespace stark_bard {
 
 namespace {
 constexpr uint32_t CRC32_IEEE_POLY = 0xEDB88320u;
-} // namespace
+}
 
 void Crc32::reset() { crc_ = 0xFFFFFFFFu; }
 
@@ -27,4 +27,4 @@ uint32_t Crc32::compute(const uint8_t* data, size_t len) {
   return crc.finalize();
 }
 
-} // namespace stark_bard
+}

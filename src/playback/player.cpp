@@ -15,7 +15,6 @@ const char* airLabel(uint8_t mask) {
 }
 
 void formatHoles(uint8_t mask, char out[12]) {
-  // Bit 0 = top hole (H1) ... Bit 5 = bottom hole (H6)
   for (int i = 0; i < 6; ++i) {
     out[i * 2] = (mask & (1u << i)) ? '#' : '.';
     if (i < 5) {
@@ -25,7 +24,7 @@ void formatHoles(uint8_t mask, char out[12]) {
   out[11] = '\0';
 }
 
-} // namespace
+}
 
 void Player::start(const stark_bard::SongBuffer& song_buf,
                    InstrumentDriver& driver) {

@@ -51,7 +51,6 @@ bool TcpReceiver::poll(stark_bard::SongBuffer& song_buf, Player& player,
   Serial.printf("[TCP] Client connected from %s\n",
                 client.remoteIP().toString().c_str());
 
-  // Preempt active playback before overwriting song_buf or entering live mode
   player.stop(driver);
 
   parser_.reset(&song_buf);
@@ -106,7 +105,6 @@ bool TcpReceiver::poll(stark_bard::SongBuffer& song_buf, Player& player,
     live_last_rx_ms_ = millis();
     Serial.println("[TCP] Entered Live Debug Mode -> ACK");
 
-    // Apply any mask bytes that arrived in the same packet as the header
     for (size_t i = 0; i < leftover_len; ++i) {
       driver.apply(chunk[leftover_offset + i]);
     }

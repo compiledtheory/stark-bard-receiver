@@ -17,4 +17,4 @@ private:
   uint32_t crc_ = 0xFFFFFFFFu;
 };
 
-} // namespace stark_bard
+}

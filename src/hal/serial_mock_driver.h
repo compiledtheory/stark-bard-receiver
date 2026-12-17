@@ -17,7 +17,7 @@ public:
 
   void apply(uint8_t mask) override {
     if (initialized_ && mask == last_mask_) {
-      return; // Suppress duplicate logs from 500 ms live heartbeats
+      return;
     }
     initialized_ = true;
     last_mask_ = mask;
@@ -31,7 +31,6 @@ public:
       air = ((mask & stark_bard::OCTAVE_BIT) != 0) ? "HI " : "LOW";
     }
 
-    // Bit 0 = top hole (H1) ... Bit 5 = bottom hole (H6)
     char holes[12];
     for (int i = 0; i < 6; ++i) {
       holes[i * 2] = (mask & (1u << i)) ? '#' : '.';

@@ -36,4 +36,4 @@ private:
   uint32_t count_ = 0;
 };
 
-} // namespace stark_bard
+}
